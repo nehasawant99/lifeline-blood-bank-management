@@ -1,0 +1,22 @@
+# Java compiled files
+*.class
+out/
+web/WEB-INF/classes/
+
+# Local database
+database/*.db
+database/*.db-journal
+database/*.db-shm
+database/*.db-wal
+
+# IDE settings
+.vscode/
+.idea/
+
+# Build and server files
+target/
+*.war
+*.log
+
+# Local duplicate libraries
+/lib/
