@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline | Blood Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f5f9; }
+        .sidebar { min-height: 100vh; background: #701b2b; }
+        .brand { color: white; font-size: 25px; font-weight: 700; letter-spacing: 2px; }
+        .sidebar .nav-link { color: #f4e8eb; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #963348; color: white; }
+        .main-heading { color: #701b2b; }
+        .content-card { border: none; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="row">
+
+<aside class="col-md-2 sidebar p-3">
+    <div class="text-center mb-4">
+        <div class="brand">LIFELINE</div>
+        <small class="text-white-50">Blood Bank Management</small>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="donors.html">Donor Management</a>
+        <a class="nav-link" href="donations.html">Donations</a>
+        <a class="nav-link active" href="inventory.html">Blood Inventory</a>
+        <a class="nav-link" href="requests.html">Hospital Requests</a>
+        <a class="nav-link" href="expiry.html">Expiry Management</a>
+    </nav>
+</aside>
+
+<main class="col-md-10 p-4">
+    <header class="text-center mb-4">
+        <h2 class="main-heading fw-bold">Blood Inventory</h2>
+        <p class="text-muted">Monitor and manage available blood stock</p>
+    </header>
+
+    <div class="card content-card shadow-sm p-4 mb-4">
+        <h5 class="main-heading text-center mb-4">Update Blood Stock</h5>
+
+        <form action="inventory" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Blood Group</label>
+                    <select name="bloodGroup" class="form-select" required>
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Units to Add</label>
+                    <input type="number" name="units" class="form-control"
+                           min="1" placeholder="Enter number of units" required>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-danger px-5">Update Inventory</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card content-card shadow-sm p-4">
+        <h5 class="main-heading text-center mb-3">Available Blood Stock</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-danger">
+                    <tr>
+                        <th>Blood Group</th>
+                        <th>Available Units</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryRows">
+                    <tr><td colspan="2" class="text-center">Loading inventory...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+</div>
+
+<script>
+fetch("inventory")
+    .then(response => {
+        if (!response.ok) throw new Error("Failed to load inventory");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("inventoryRows").innerHTML =
+            data.trim() || '<tr><td colspan="2" class="text-center">No inventory records available.</td></tr>';
+    })
+    .catch(error => {
+        document.getElementById("inventoryRows").innerHTML =
+            '<tr><td colspan="2" class="text-danger text-center">Unable to load inventory.</td></tr>';
+        console.error(error);
+    });
+</script>
+</body>
+</html>
