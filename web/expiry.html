@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline | Expiry Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f5f9; }
+        .sidebar { min-height: 100vh; background: #701b2b; }
+        .brand { color: white; font-size: 25px; font-weight: 700; letter-spacing: 2px; }
+        .sidebar .nav-link { color: #f4e8eb; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #963348; color: white; }
+        .main-heading { color: #701b2b; }
+        .content-card { border: none; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="row">
+
+<aside class="col-md-2 sidebar p-3">
+    <div class="text-center mb-4">
+        <div class="brand">LIFELINE</div>
+        <small class="text-white-50">Blood Bank Management</small>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="donors.html">Donor Management</a>
+        <a class="nav-link" href="donations.html">Donations</a>
+        <a class="nav-link" href="inventory.html">Blood Inventory</a>
+        <a class="nav-link" href="requests.html">Hospital Requests</a>
+        <a class="nav-link active" href="expiry.html">Expiry Management</a>
+    </nav>
+</aside>
+
+<main class="col-md-10 p-4">
+    <header class="text-center mb-4">
+        <h2 class="main-heading fw-bold">Blood Expiry Management</h2>
+        <p class="text-muted">Track blood stock expiry dates and validity</p>
+    </header>
+
+    <div class="card content-card shadow-sm p-4 mb-4">
+        <h5 class="main-heading text-center mb-4">Add Expiry Record</h5>
+
+        <form action="expiry" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Blood Group</label>
+                    <select name="bloodGroup" class="form-select" required>
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Units</label>
+                    <input type="number" name="units" class="form-control"
+                           min="1" placeholder="Enter number of units" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="date" name="expiryDate" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-danger px-5">Add Expiry Record</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card content-card shadow-sm p-4">
+        <h5 class="main-heading text-center mb-3">Expiry Records</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-danger">
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="expiryRows">
+                    <tr><td colspan="5" class="text-center">Loading records...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+</div>
+
+<script>
+fetch("expiry")
+    .then(response => {
+        if (!response.ok) throw new Error("Failed to load expiry records");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("expiryRows").innerHTML =
+            data.trim() || '<tr><td colspan="5" class="text-center">No expiry records available.</td></tr>';
+    })
+    .catch(error => {
+        document.getElementById("expiryRows").innerHTML =
+            '<tr><td colspan="5" class="text-danger text-center">Unable to load expiry records.</td></tr>';
+        console.error(error);
+    });
+</script>
+</body>
+</html>
