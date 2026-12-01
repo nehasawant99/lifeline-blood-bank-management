@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f5f9;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #701b2b;
+        }
+
+        .brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .sidebar .nav-link {
+            color: #f4e8eb;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #963348;
+            color: white;
+        }
+
+        .main-heading {
+            color: #701b2b;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .stat-number {
+            color: #701b2b;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .section-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .quick-btn {
+            border-radius: 8px;
+            padding: 13px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <aside class="col-md-2 sidebar p-3">
+            <div class="text-center mb-4">
+                <div class="brand">LIFELINE</div>
+                <small class="text-white-50">Blood Bank Management</small>
+            </div>
+
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="index.html">Dashboard</a>
+                <a class="nav-link" href="donors.html">Donor Management</a>
+                <a class="nav-link" href="donations.html">Donations</a>
+                <a class="nav-link" href="inventory.html">Blood Inventory</a>
+                <a class="nav-link" href="requests.html">Hospital Requests</a>
+                <a class="nav-link" href="expiry.html">Expiry Management</a>
+            </nav>
+        </aside>
+
+        <main class="col-md-10 p-4">
+
+            <header class="text-center mb-4">
+                <h2 class="main-heading fw-bold">Welcome to Lifeline</h2>
+                <h5 class="text-secondary mt-2">Dashboard</h5>
+                <p class="text-muted mb-0">
+                    Smart Blood Bank & Inventory Tracker
+                </p>
+            </header>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-center">
+                        <h6 class="text-muted">Total Donors</h6>
+                        <div class="stat-number" id="totalDonors">0</div>
+                        <small class="text-muted">Registered donors</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-center">
+                        <h6 class="text-muted">Total Donations</h6>
+                        <div class="stat-number" id="totalDonations">0</div>
+                        <small class="text-muted">Recorded donations</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-center">
+                        <h6 class="text-muted">Blood Units Available</h6>
+                        <div class="stat-number" id="totalUnits">0</div>
+                        <small class="text-muted">Available stock</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-center">
+                        <h6 class="text-muted">Pending Requests</h6>
+                        <div class="stat-number" id="pendingRequests">0</div>
+                        <small class="text-muted">Hospital requests</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm p-4 text-center">
+                        <h6 class="text-muted">Expiry Records</h6>
+                        <div class="stat-number" id="expiryRecords">0</div>
+                        <small class="text-muted">Tracked records</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <section class="card section-card shadow-sm mt-4 p-4">
+                <h5 class="main-heading text-center mb-3">Quick Access</h5>
+
+                <div class="row g-3 justify-content-center">
+                    <div class="col-md-4">
+                        <a href="donors.html"
+                           class="btn btn-outline-danger quick-btn w-100">
+                            Add Donor
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="donations.html"
+                           class="btn btn-outline-danger quick-btn w-100">
+                            Record Donation
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a href="requests.html"
+                           class="btn btn-outline-danger quick-btn w-100">
+                            Hospital Request
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="text-center text-muted mt-5 small">
+                Lifeline Blood Bank Management System
+            </footer>
+
+        </main>
+
+    </div>
+</div>
+
+<script>
+fetch("dashboard-stats")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Unable to load dashboard statistics");
+        }
+        return response.json();
+    })
+    .then(data => {
+        document.getElementById("totalDonors").textContent = data.donors;
+        document.getElementById("totalDonations").textContent = data.donations;
+        document.getElementById("totalUnits").textContent = data.units;
+        document.getElementById("pendingRequests").textContent = data.pending;
+        document.getElementById("expiryRecords").textContent = data.expiry;
+    })
+    .catch(error => console.error(error));
+</script>
+
+</body>
+</html>
