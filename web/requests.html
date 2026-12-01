@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline | Hospital Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f5f9; }
+        .sidebar { min-height: 100vh; background: #701b2b; }
+        .brand { color: white; font-size: 25px; font-weight: 700; letter-spacing: 2px; }
+        .sidebar .nav-link { color: #f4e8eb; padding: 12px 15px; border-radius: 6px; margin-bottom: 5px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #963348; color: white; }
+        .main-heading { color: #701b2b; }
+        .content-card { border: none; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+<div class="row">
+
+<aside class="col-md-2 sidebar p-3">
+    <div class="text-center mb-4">
+        <div class="brand">LIFELINE</div>
+        <small class="text-white-50">Blood Bank Management</small>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="donors.html">Donor Management</a>
+        <a class="nav-link" href="donations.html">Donations</a>
+        <a class="nav-link" href="inventory.html">Blood Inventory</a>
+        <a class="nav-link active" href="requests.html">Hospital Requests</a>
+        <a class="nav-link" href="expiry.html">Expiry Management</a>
+    </nav>
+</aside>
+
+<main class="col-md-10 p-4">
+    <header class="text-center mb-4">
+        <h2 class="main-heading fw-bold">Hospital Blood Requests</h2>
+        <p class="text-muted">Submit and track hospital blood requirements</p>
+    </header>
+
+    <div class="card content-card shadow-sm p-4 mb-4">
+        <h5 class="main-heading text-center mb-4">Submit New Request</h5>
+
+        <form action="requests" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Hospital Name</label>
+                    <input type="text" name="hospitalName" class="form-control"
+                           placeholder="Enter hospital name" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Blood Group</label>
+                    <select name="bloodGroup" class="form-select" required>
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option>
+                        <option>O+</option><option>O-</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Required Units</label>
+                    <input type="number" name="units" class="form-control"
+                           min="1" placeholder="Enter required units" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Request Type</label>
+                    <select name="requestType" class="form-select" required>
+                        <option value="">Select Request Type</option>
+                        <option>Regular</option>
+                        <option>Emergency</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-danger px-5">Submit Request</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card content-card shadow-sm p-4">
+        <h5 class="main-heading text-center mb-3">Hospital Request Records</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-danger">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Hospital</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Request Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="requestRows">
+                    <tr><td colspan="6" class="text-center">Loading requests...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+</div>
+
+<script>
+fetch("requests")
+    .then(response => {
+        if (!response.ok) throw new Error("Failed to load requests");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("requestRows").innerHTML =
+            data.trim() || '<tr><td colspan="6" class="text-center">No requests available.</td></tr>';
+    })
+    .catch(error => {
+        document.getElementById("requestRows").innerHTML =
+            '<tr><td colspan="6" class="text-danger text-center">Unable to load requests.</td></tr>';
+        console.error(error);
+    });
+</script>
+</body>
+</html>
