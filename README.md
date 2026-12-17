@@ -1,10 +1,9 @@
 # Lifeline – Smart Blood Bank & Inventory Tracker
 
-**MCA – Advanced Data Structures Mini Project**
 
 ## Project Overview
 
-Lifeline is a web-based Blood Bank Management System developed to manage donors, blood donations, inventory, hospital requests and blood expiry records. The project demonstrates the practical application of data structures in a real-world blood bank management scenario.
+Lifeline is a web-based Blood Bank Management System developed to manage donors, blood donations, inventory, hospital requests and blood expiry records. The project demonstrates the practical application of data structures in a real-world blood bank management scenario. Team of 3 members: Collaboratively developed the Lifeline – Smart Blood Bank & Inventory Tracker project, contributing to design, development, database management, and testing.
 
 ## Technologies Used
 
@@ -51,8 +50,8 @@ Lifeline is a web-based Blood Bank Management System developed to manage donors,
 5. Start the Tomcat server.
 6. Open `http://localhost:8080/Lifeline/` in your browser.
 
-The SQLite database and required tables are initialized locally when the application starts.
+The SQLite database and required tables are initialised locally when the application starts.
 
 ## Academic Purpose
-
+**MCA – Advanced Data Structures Mini Project**
 This project demonstrates the application of Advanced Data Structures concepts in a practical web-based blood bank management system.
