@@ -41,6 +41,21 @@ Lifeline is a web-based Blood Bank Management System developed to manage donors,
 5. Track blood expiry records.
 6. View overall statistics on the dashboard.
 
+
+## Screenshots
+# Lifeline Dashboard
+<img width="1469" height="800" alt="Screenshot 2026-12-17 at 12 16 47 PM" src="https://github.com/user-attachments/assets/ed059af0-3cf1-4c0c-b4a3-19596aec2a7f" />
+
+# Hospital Request
+<img width="1469" height="800" alt="Screenshot 2026-12-17 at 12 18 24 PM" src="https://github.com/user-attachments/assets/4912b870-68f5-4903-9220-e852af046451" />
+
+# Inventory Management
+<img width="1469" height="800" alt="Screenshot 2026-12-17 at 12 18 03 PM" src="https://github.com/user-attachments/assets/8bf29bf1-49c4-4208-873b-4badecd72c81" />
+
+# Blood Expiry Management
+<img width="1469" height="800" alt="Screenshot 2026-12-17 at 12 18 36 PM" src="https://github.com/user-attachments/assets/f55b0c7e-42dd-4dab-b5f1-059d6b51cbd4" />
+
+
 ## How to Run
 
 1. Install JDK and Apache Tomcat 10.
